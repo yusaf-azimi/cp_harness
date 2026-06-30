@@ -1,0 +1,17 @@
+# Core: required for the sandboxed runner (time/memory limits, process kill).
+psutil>=5.9
+
+# Only needed for the model-driven commands (`difficulty`, `cascade`), which
+# call the providers. Not required for `run` or `score`.
+# anthropic>=0.112 is required for the Opus 4.8 adaptive-thinking API
+# (thinking.type=adaptive + output_config.effort, thinking.display, and the
+# usage.output_tokens_details breakdown).
+anthropic>=0.112
+openai>=1.97
+
+# Note: C++ tasks (solution_language="cpp") additionally require an external
+# C++17 compiler (g++/clang++) on PATH, or set HARNESS_CXX. This is not a pip
+# package. The nlohmann/json.hpp header is bundled under harness/include/.
+
+# Dev/test only: run the unit-test suite with `pytest` from the harness/ dir.
+pytest>=7.0
